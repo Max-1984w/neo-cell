@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Kernel Cell | Celulares seminovos, usados e reparos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Kernel Cell: celulares seminovos, usados e assistência técnica.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#09050F">
+
+<!-- Ícone da aba (topo, ao lado do título) -->
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Imagem ao compartilhar o link (WhatsApp, Instagram, Facebook, Telegram, X).
+     TROQUE https://SEU-SITE.com.br pelo endereço real onde o site ficar hospedado. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kernel Cell">
+<meta property="og:title" content="Kernel Cell">
+<meta property="og:description" content="Celulares seminovos, usados e reparos.">
+<meta property="og:url" content="https://SEU-SITE.com.br/">
+<meta property="og:image" content="https://SEU-SITE.com.br/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kernel Cell">
+<meta name="twitter:description" content="Celulares seminovos, usados e reparos.">
+<meta name="twitter:image" content="https://SEU-SITE.com.br/og-image.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09050F;--surf:#130A22;--ink:#EEE8FF;--mute:#9A8BBF;--line:#34205A;--acc:#A64DFF;--neon:#FF2BD6;--cy:#2DF5E6;--bad:#FF6B8B;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 17px/1.45 Rajdhani,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 85% -10%,#3b0f6b55,transparent),radial-gradient(700px 400px at -10% 110%,#7a0b7a33,transparent),var(--bg)}
+h2,h3,.brand,th,.stat b,.price{font-family:Orbitron,"Segoe UI",system-ui,sans-serif}
+h2,h3{margin:0;line-height:1.15}
+.wrap{max-width:1000px;margin:0 auto;padding:20px}
+.brand{font-weight:800;font-size:1.45rem;text-shadow:0 0 12px var(--acc)}
+.brand i{font-style:normal;color:var(--neon);text-shadow:0 0 14px var(--neon)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:20px;box-shadow:0 0 22px #a64dff1f}
+.auth{max-width:430px;margin:7vh auto 0;border-color:var(--acc);box-shadow:0 0 0 1px #a64dff55,0 0 38px #a64dff40}
+.auth h2{font-size:1.3rem;margin:18px 0 6px}.auth p{color:var(--mute);margin:0 0 14px}
+@media(prefers-reduced-motion:no-preference){.glitch{display:inline-block;animation:gl 5s steps(1) infinite}}
+@keyframes gl{0%,93%,100%{transform:none}94%{transform:translateX(-2px);text-shadow:2px 0 var(--cy),-2px 0 var(--neon)}96%{transform:translateX(2px);text-shadow:-2px 0 var(--cy),2px 0 var(--neon)}}
+label{display:block;font-size:.9rem;font-weight:600;margin:12px 0 4px;color:var(--mute)}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:#0d0719;color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--cy);outline-offset:1px;box-shadow:0 0 12px #2df5e655}
+button{font:inherit;font-weight:600;border:1px solid var(--neon);border-radius:4px;padding:10px 16px;cursor:pointer;background:transparent;color:var(--ink);box-shadow:0 0 12px #ff2bd633}
+button:hover{background:#ff2bd62b}
+button.full{width:100%;margin-top:18px;background:var(--neon);color:#16021a;box-shadow:0 0 18px #ff2bd699}
+button.ghost{border-color:var(--line);box-shadow:none}
+button.sm{padding:5px 10px;font-size:.9rem}
+.err{color:var(--bad);min-height:1.3em;margin-top:10px}
+.key{font-family:ui-monospace,Menlo,monospace;background:#0d0719;border:1px dashed var(--cy);color:var(--cy);padding:10px;border-radius:4px;word-break:break-all;margin:6px 0}
+.qr{background:#fff;padding:10px;border-radius:6px;display:block;margin:8px auto;width:200px;height:200px}
+.small{font-size:.9rem;color:var(--mute)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+nav{display:flex;gap:8px;margin:18px 0}
+nav button{border-color:var(--line);box-shadow:none}
+nav button[aria-selected="true"]{border-color:var(--cy);color:var(--cy);box-shadow:0 0 14px #2df5e644}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat b{display:block;font-size:1.8rem;color:var(--cy);text-shadow:0 0 12px #2df5e688}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.price{font-weight:800;font-size:1.3rem;margin:8px 0;color:var(--neon);text-shadow:0 0 10px #ff2bd666}
+.tag{display:inline-block;font-size:.85rem;font-weight:600;padding:1px 9px;border-radius:3px;border:1px solid var(--acc);color:#d9b8ff}
+.tag.alt{border-color:var(--line);color:var(--mute)}
+form.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-top:12px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:.75rem;color:var(--mute);font-weight:600}
+.empty{color:var(--mute);padding:16px 0}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===== CONFIGURAÇÃO: preencha com os dados do seu projeto Supabase ===== */
+const SUPABASE_URL = 'https://SEU-PROJETO.supabase.co';   // Project Settings > API > Project URL
+const SUPABASE_ANON_KEY = 'SUA_ANON_KEY';                  // Project Settings > API > anon public
+const OWNER_EMAIL = 'seu_email@gmail.com';                 // o mesmo Gmail do arquivo .sql
+/* ====================================================================== */
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = n => Number(n || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+const box = h => `<div class="auth card"><div class="brand glitch">Kernel<i>Cell</i></div>${h}</div>`;
+let tab = 'estoque', phones = [], repairs = [];
+
+async function start() {
+  app.innerHTML = box('<p style="margin-top:16px">Conectando…</p>');
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return loginScreen();
+  afterLogin();
+}
+
+function loginScreen() {
+  app.innerHTML = box(`<h2>Entrar</h2><p>Acesso restrito ao dono da loja.</p>
+  <label for="e">Gmail</label><input id="e" type="email" autocomplete="username">
+  <label for="p">Senha</label><input id="p" type="password" autocomplete="current-password">
+  <button class="full" id="go">Continuar</button><div class="err" id="err" role="alert"></div>`);
+  const go = async () => {
+    const email = $('#e').value.trim().toLowerCase();
+    if (email !== OWNER_EMAIL.toLowerCase()) return $('#err').textContent = 'Gmail ou senha incorretos.';
+    const { error } = await sb.auth.signInWithPassword({ email, password: $('#p').value });
+    if (error) return $('#err').textContent = 'Gmail ou senha incorretos.';
+    afterLogin();
+  };
+  $('#go').onclick = go; $('#p').onkeydown = e => { if (e.key === 'Enter') go(); };
+}
+
+async function afterLogin() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user || (user.email || '').toLowerCase() !== OWNER_EMAIL.toLowerCase()) { await sb.auth.signOut(); return loginScreen(); }
+  const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal.currentLevel === 'aal2') return panel(user);
+  const { data: f } = await sb.auth.mfa.listFactors();
+  const factor = (f.totp || [])[0];
+  factor ? challengeScreen(factor.id) : enrollScreen(f);
+}
+
+async function enrollScreen(f) {
+  for (const x of (f.all || [])) if (x.status === 'unverified') await sb.auth.mfa.unenroll({ factorId: x.id });
+  const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Kernel Cell ' + Date.now() });
+  if (error) { app.innerHTML = box(`<h2>Erro</h2><p>${esc(error.message)}</p>`); return; }
+  app.innerHTML = box(`<h2>Ativar verificação em duas etapas</h2><p>Escaneie o QR code no Google Authenticator ou Authy:</p>
+  <img class="qr" alt="QR code para o app autenticador" src="${data.totp.qr_code}">
+  <p class="small">Ou digite a chave manualmente:</p><div class="key">${esc(data.totp.secret)}</div>
+  <label for="c">Código de 6 dígitos do app</label><input id="c" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+  <button class="full" id="go">Ativar e entrar</button><div class="err" id="err" role="alert"></div>`);
+  $('#go').onclick = () => verify(data.id, '#c');
+}
+
+function challengeScreen(factorId) {
+  app.innerHTML = box(`<h2>Código de verificação</h2><p>Digite o código de 6 dígitos do seu app autenticador.</p>
+  <label for="c">Código</label><input id="c" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+  <button class="full" id="go">Verificar</button><div class="err" id="err" role="alert"></div>`);
+  $('#go').onclick = () => verify(factorId, '#c'); $('#c').onkeydown = e => { if (e.key === 'Enter') verify(factorId, '#c'); };
+}
+
+async function verify(factorId, sel) {
+  const ch = await sb.auth.mfa.challenge({ factorId });
+  if (ch.error) return $('#err').textContent = ch.error.message;
+  const v = await sb.auth.mfa.verify({ factorId, challengeId: ch.data.id, code: $(sel).value.trim() });
+  if (v.error) return $('#err').textContent = 'Código incorreto ou expirado.';
+  afterLogin();
+}
+
+/* ===== Painel ===== */
+function panel(user) {
+  app.innerHTML = `<header class="top"><div class="brand">Kernel<i>Cell</i></div><div><span class="small">${esc(user.email)}</span> <button class="ghost sm" id="out">Sair</button></div></header>
+  <div class="stats" id="stats"></div>
+  <nav role="tablist"><button role="tab" data-t="estoque">Estoque</button><button role="tab" data-t="reparos">Reparos</button></nav>
+  <div id="view"></div>`;
+  $('#out').onclick = async () => { await sb.auth.signOut(); loginScreen(); };
+  document.querySelectorAll('nav button').forEach(b => b.onclick = () => { tab = b.dataset.t; form(); });
+  form(); load();
+}
+async function load() {
+  const [p, r] = await Promise.all([
+    sb.from('phones').select('*').order('created_at', { ascending: false }),
+    sb.from('repairs').select('*').order('created_at', { ascending: false })
+  ]);
+  phones = p.data || []; repairs = r.data || [];
+  if (p.error || r.error) $('#stats').innerHTML = `<div class="err">Erro no banco: ${esc((p.error || r.error).message)}</div>`;
+  else paint();
+}
+function form() {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
+  const v = $('#view');
+  if (tab === 'estoque') {
+    v.innerHTML = `<div class="card"><h3>Adicionar aparelho</h3><form class="row" id="f">
+    <div><label for="m">Modelo</label><input id="m" required placeholder="iPhone 12 128 GB"></div>
+    <div><label for="c">Condição</label><select id="c"><option>Seminovo</option><option>Usado</option></select></div>
+    <div><label for="b">Bateria (%)</label><input id="b" type="number" min="1" max="100"></div>
+    <div><label for="pr">Preço (R$)</label><input id="pr" type="number" min="0" step="0.01" required></div>
+    <button>Salvar aparelho</button></form></div><div id="list"></div>`;
+    $('#f').onsubmit = async e => { e.preventDefault();
+      await sb.from('phones').insert({ model: $('#m').value.trim(), cond: $('#c').value, bat: $('#b').value || null, price: $('#pr').value });
+      e.target.reset(); load(); };
+  } else {
+    v.innerHTML = `<div class="card"><h3>Nova ordem de serviço</h3><form class="row" id="f">
+    <div><label for="cl">Cliente</label><input id="cl" required></div>
+    <div><label for="ap">Aparelho</label><input id="ap" required placeholder="Galaxy A54"></div>
+    <div><label for="df">Defeito</label><input id="df" required placeholder="Tela quebrada"></div>
+    <div><label for="vl">Valor (R$)</label><input id="vl" type="number" min="0" step="0.01"></div>
+    <button>Abrir ordem</button></form></div><div id="list" class="card scroll" style="margin-top:16px"></div>`;
+    $('#f').onsubmit = async e => { e.preventDefault();
+      await sb.from('repairs').insert({ client: $('#cl').value.trim(), device: $('#ap').value.trim(), issue: $('#df').value.trim(), value: $('#vl').value || 0 });
+      e.target.reset(); load(); };
+  }
+  paint();
+}
+const ST = ['Recebido', 'Em reparo', 'Pronto', 'Entregue'];
+function paint() {
+  const st = $('#stats'), l = $('#list'); if (!st || !l) return;
+  const disp = phones.filter(p => p.status === 'Disponível');
+  st.innerHTML = `<div class="card stat"><b>${disp.length}</b>aparelhos à venda</div><div class="card stat"><b>${brl(disp.reduce((a, p) => a + Number(p.price || 0), 0))}</b>em estoque</div><div class="card stat"><b>${repairs.filter(r => r.status !== 'Entregue').length}</b>reparos em andamento</div>`;
+  if (tab === 'estoque') {
+    l.className = 'grid';
+    l.innerHTML = phones.length ? phones.map(p => `<div class="card"><span class="tag">${esc(p.cond)}</span> <span class="tag alt">${esc(p.status)}</span><h3 style="margin-top:10px">${esc(p.model)}</h3><div class="small">${p.bat ? 'Bateria ' + esc(p.bat) + '%' : 'Bateria não informada'}</div><div class="price">${brl(p.price)}</div><button class="ghost sm" data-s="${p.id}">${p.status === 'Disponível' ? 'Marcar como vendido' : 'Voltar ao estoque'}</button> <button class="ghost sm" data-d="${p.id}">Excluir</button></div>`).join('') : '<div class="empty">Nenhum aparelho cadastrado. Preencha o formulário acima.</div>';
+    l.querySelectorAll('[data-s]').forEach(b => b.onclick = async () => { const p = phones.find(x => x.id === b.dataset.s); await sb.from('phones').update({ status: p.status === 'Disponível' ? 'Vendido' : 'Disponível' }).eq('id', p.id); load(); });
+    l.querySelectorAll('[data-d]').forEach(b => b.onclick = async () => { await sb.from('phones').delete().eq('id', b.dataset.d); load(); });
+  } else {
+    l.className = 'card scroll';
+    l.innerHTML = repairs.length ? `<table><thead><tr><th>CLIENTE</th><th>APARELHO</th><th>DEFEITO</th><th>VALOR</th><th>SITUAÇÃO</th><th></th></tr></thead><tbody>${repairs.map(r => `<tr><td>${esc(r.client)}</td><td>${esc(r.device)}</td><td>${esc(r.issue)}</td><td>${brl(r.value)}</td><td><select data-st="${r.id}" aria-label="Situação">${ST.map(s => `<option${s === r.status ? ' selected' : ''}>${s}</option>`).join('')}</select></td><td><button class="ghost sm" data-d="${r.id}">Excluir</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nenhuma ordem de serviço aberta.</div>';
+    l.querySelectorAll('[data-st]').forEach(s => s.onchange = async () => { await sb.from('repairs').update({ status: s.value }).eq('id', s.dataset.st); load(); });
+    l.querySelectorAll('[data-d]').forEach(b => b.onclick = async () => { await sb.from('repairs').delete().eq('id', b.dataset.d); load(); });
+  }
+}
+start();
+</script>
+</body>
+</html>
