@@ -136,10 +136,11 @@ async function enrollScreen(f) {
   const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Kernel Cell ' + Date.now() });
   if (error) { app.innerHTML = box(`<h2>Erro</h2><p>${esc(error.message)}</p>`); return; }
   app.innerHTML = box(`<h2>Ativar verificação em duas etapas</h2><p>Escaneie o QR code no Google Authenticator ou Authy:</p>
-  <img class="qr" alt="QR code para o app autenticador" src="${data.totp.qr_code}">
+  <img class="qr" id="qrimg" alt="QR code para o app autenticador">
   <p class="small">Ou digite a chave manualmente:</p><div class="key">${esc(data.totp.secret)}</div>
   <label for="c">Código de 6 dígitos do app</label><input id="c" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
   <button class="full" id="go">Ativar e entrar</button><div class="err" id="err" role="alert"></div>`);
+  $('#qrimg').src = data.totp.qr_code;
   $('#go').onclick = () => verify(data.id, '#c');
 }
 
