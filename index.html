@@ -65,12 +65,23 @@ nav button[aria-selected="true"]{border-color:var(--cy);color:var(--cy);box-shad
 .price{font-weight:800;font-size:1.3rem;margin:8px 0;color:var(--neon);text-shadow:0 0 10px #ff2bd666}
 .tag{display:inline-block;font-size:.85rem;font-weight:600;padding:1px 9px;border-radius:3px;border:1px solid var(--acc);color:#d9b8ff}
 .tag.alt{border-color:var(--line);color:var(--mute)}
-form.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-top:12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end;margin-top:12px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:640px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
 th{font-size:.75rem;color:var(--mute);font-weight:600}
 .empty{color:var(--mute);padding:16px 0}
+textarea{width:100%;min-height:84px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:#0d0719;color:var(--ink);font:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--cy);outline-offset:1px}
+.tklist{display:grid;gap:14px;margin-top:16px}
+.tkh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tkh select{width:auto}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.thumbs a{display:block;width:84px;height:84px;border:1px solid var(--acc);border-radius:4px;overflow:hidden;box-shadow:0 0 10px #a64dff44}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.tkfoot{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:10px}
+.tkfoot>div{flex:1;min-width:140px}
+.ok{color:var(--cy);font-size:.9rem}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -78,8 +89,8 @@ th{font-size:.75rem;color:var(--mute);font-weight:600}
 <div class="wrap" id="app"></div>
 <script>
 /* ===== CONFIGURAÇÃO: preencha com os dados do seu projeto Supabase ===== */
-const SUPABASE_URL = 'https://SEU-PROJETO.supabase.co';   // Project Settings > API > Project URL
-const SUPABASE_ANON_KEY = 'SUA_ANON_KEY';                  // Project Settings > API > anon public
+const SUPABASE_URL = 'https://lfwefxcrhhghglvqkavy.supabase.co';   // Project Settings > API > Project URL
+const SUPABASE_ANON_KEY = 'sb_publishable_gAC2u8erzTKh-50t_u66BA_WiYd1-fv';                  // Project Settings > API > anon public
 /* ====================================================================== */
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -148,23 +159,43 @@ async function verify(factorId, sel) {
 }
 
 /* ===== Painel ===== */
+let tickets = [], urls = {};
 function panel(user) {
   app.innerHTML = `<header class="top"><div class="brand">Kernel<i>Cell</i></div><div><span class="small">${esc(user.email)}</span> <button class="ghost sm" id="out">Sair</button></div></header>
   <div class="stats" id="stats"></div>
-  <nav role="tablist"><button role="tab" data-t="estoque">Estoque</button><button role="tab" data-t="reparos">Reparos</button></nav>
+  <nav role="tablist"><button role="tab" data-t="estoque">Estoque</button><button role="tab" data-t="tickets">Tickets</button></nav>
   <div id="view"></div>`;
   $('#out').onclick = async () => { await sb.auth.signOut(); loginScreen(); };
   document.querySelectorAll('nav button').forEach(b => b.onclick = () => { tab = b.dataset.t; form(); });
   form(); load();
 }
 async function load() {
-  const [p, r] = await Promise.all([
+  const [p, t] = await Promise.all([
     sb.from('phones').select('*').order('created_at', { ascending: false }),
-    sb.from('repairs').select('*').order('created_at', { ascending: false })
+    sb.from('tickets').select('*').order('created_at', { ascending: false })
   ]);
-  phones = p.data || []; repairs = r.data || [];
-  if (p.error || r.error) $('#stats').innerHTML = `<div class="err">Erro no banco: ${esc((p.error || r.error).message)}</div>`;
-  else paint();
+  phones = p.data || []; tickets = t.data || [];
+  if (p.error || t.error) { $('#stats').innerHTML = `<div class="err">Erro no banco: ${esc((p.error || t.error).message)}</div>`; return; }
+  await signPhotos(); paint();
+}
+async function signPhotos() {
+  const paths = [...new Set(tickets.flatMap(t => t.photos || []))].filter(x => !urls[x]);
+  if (!paths.length) return;
+  const { data } = await sb.storage.from('ticket-photos').createSignedUrls(paths, 3600);
+  (data || []).forEach(d => { if (d.signedUrl) urls[d.path] = d.signedUrl; });
+}
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(b => b ? res(b) : rej(new Error('Falha ao processar a foto.')), 'image/jpeg', .8);
+    };
+    img.onerror = () => rej(new Error('Não foi possível ler uma das fotos.'));
+    img.src = u;
+  });
 }
 function form() {
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
@@ -180,33 +211,71 @@ function form() {
       await sb.from('phones').insert({ model: $('#m').value.trim(), cond: $('#c').value, bat: $('#b').value || null, price: $('#pr').value });
       e.target.reset(); load(); };
   } else {
-    v.innerHTML = `<div class="card"><h3>Nova ordem de serviço</h3><form class="row" id="f">
-    <div><label for="cl">Cliente</label><input id="cl" required></div>
-    <div><label for="ap">Aparelho</label><input id="ap" required placeholder="Galaxy A54"></div>
-    <div><label for="df">Defeito</label><input id="df" required placeholder="Tela quebrada"></div>
-    <div><label for="vl">Valor (R$)</label><input id="vl" type="number" min="0" step="0.01"></div>
-    <button>Abrir ordem</button></form></div><div id="list" class="card scroll" style="margin-top:16px"></div>`;
+    v.innerHTML = `<div class="card"><h3>Novo ticket de atendimento</h3><form id="f">
+    <div class="row">
+      <div><label for="cl">Cliente</label><input id="cl" required></div>
+      <div><label for="md">Modelo do aparelho</label><input id="md" required placeholder="Galaxy A54"></div>
+      <div><label for="vl">Valor cobrado (R$)</label><input id="vl" type="number" min="0" step="0.01"></div>
+    </div>
+    <label for="is">Problema relatado pelo cliente</label><textarea id="is" required placeholder="Ex.: não carrega, tela com listras…"></textarea>
+    <label for="ph">Fotos do aparelho antes de abrir (até 8)</label><input id="ph" type="file" accept="image/*" multiple>
+    <button class="full" id="sv">Abrir ticket</button><div class="err" id="err" role="alert"></div></form></div>
+    <div class="tklist" id="list"></div>`;
     $('#f').onsubmit = async e => { e.preventDefault();
-      await sb.from('repairs').insert({ client: $('#cl').value.trim(), device: $('#ap').value.trim(), issue: $('#df').value.trim(), value: $('#vl').value || 0 });
-      e.target.reset(); load(); };
+      const err = $('#err'), btn = $('#sv'), files = [...$('#ph').files].slice(0, 8);
+      btn.disabled = true; btn.textContent = 'Salvando…'; err.textContent = '';
+      try {
+        const ins = await sb.from('tickets').insert({ client: $('#cl').value.trim(), model: $('#md').value.trim(), issue: $('#is').value.trim(), value: $('#vl').value || 0 }).select().single();
+        if (ins.error) throw ins.error;
+        const paths = [];
+        for (const f of files) {
+          const blob = await shrink(f), path = ins.data.id + '/' + nid() + '.jpg';
+          const up = await sb.storage.from('ticket-photos').upload(path, blob, { contentType: 'image/jpeg' });
+          if (up.error) throw up.error; paths.push(path);
+        }
+        if (paths.length) { const u = await sb.from('tickets').update({ photos: paths }).eq('id', ins.data.id); if (u.error) throw u.error; }
+        e.target.reset(); await load();
+      } catch (x) { err.textContent = 'Erro ao salvar: ' + (x.message || x); await load(); }
+      btn.disabled = false; btn.textContent = 'Abrir ticket';
+    };
   }
   paint();
 }
-const ST = ['Recebido', 'Em reparo', 'Pronto', 'Entregue'];
+const nid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const ST = ['Aberto', 'Em reparo', 'Pronto', 'Entregue'];
 function paint() {
   const st = $('#stats'), l = $('#list'); if (!st || !l) return;
   const disp = phones.filter(p => p.status === 'Disponível');
-  st.innerHTML = `<div class="card stat"><b>${disp.length}</b>aparelhos à venda</div><div class="card stat"><b>${brl(disp.reduce((a, p) => a + Number(p.price || 0), 0))}</b>em estoque</div><div class="card stat"><b>${repairs.filter(r => r.status !== 'Entregue').length}</b>reparos em andamento</div>`;
+  st.innerHTML = `<div class="card stat"><b>${disp.length}</b>aparelhos à venda</div><div class="card stat"><b>${brl(disp.reduce((a, p) => a + Number(p.price || 0), 0))}</b>em estoque</div><div class="card stat"><b>${tickets.filter(t => t.status !== 'Entregue').length}</b>tickets em andamento</div>`;
   if (tab === 'estoque') {
     l.className = 'grid';
     l.innerHTML = phones.length ? phones.map(p => `<div class="card"><span class="tag">${esc(p.cond)}</span> <span class="tag alt">${esc(p.status)}</span><h3 style="margin-top:10px">${esc(p.model)}</h3><div class="small">${p.bat ? 'Bateria ' + esc(p.bat) + '%' : 'Bateria não informada'}</div><div class="price">${brl(p.price)}</div><button class="ghost sm" data-s="${p.id}">${p.status === 'Disponível' ? 'Marcar como vendido' : 'Voltar ao estoque'}</button> <button class="ghost sm" data-d="${p.id}">Excluir</button></div>`).join('') : '<div class="empty">Nenhum aparelho cadastrado. Preencha o formulário acima.</div>';
     l.querySelectorAll('[data-s]').forEach(b => b.onclick = async () => { const p = phones.find(x => x.id === b.dataset.s); await sb.from('phones').update({ status: p.status === 'Disponível' ? 'Vendido' : 'Disponível' }).eq('id', p.id); load(); });
     l.querySelectorAll('[data-d]').forEach(b => b.onclick = async () => { await sb.from('phones').delete().eq('id', b.dataset.d); load(); });
   } else {
-    l.className = 'card scroll';
-    l.innerHTML = repairs.length ? `<table><thead><tr><th>CLIENTE</th><th>APARELHO</th><th>DEFEITO</th><th>VALOR</th><th>SITUAÇÃO</th><th></th></tr></thead><tbody>${repairs.map(r => `<tr><td>${esc(r.client)}</td><td>${esc(r.device)}</td><td>${esc(r.issue)}</td><td>${brl(r.value)}</td><td><select data-st="${r.id}" aria-label="Situação">${ST.map(s => `<option${s === r.status ? ' selected' : ''}>${s}</option>`).join('')}</select></td><td><button class="ghost sm" data-d="${r.id}">Excluir</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty">Nenhuma ordem de serviço aberta.</div>';
-    l.querySelectorAll('[data-st]').forEach(s => s.onchange = async () => { await sb.from('repairs').update({ status: s.value }).eq('id', s.dataset.st); load(); });
-    l.querySelectorAll('[data-d]').forEach(b => b.onclick = async () => { await sb.from('repairs').delete().eq('id', b.dataset.d); load(); });
+    l.className = 'tklist';
+    l.innerHTML = tickets.length ? tickets.map(t => `<div class="card tk" data-id="${t.id}">
+      <div class="tkh"><h3>#${t.number} · ${esc(t.model)}</h3><select data-st aria-label="Situação">${ST.map(s => `<option${s === t.status ? ' selected' : ''}>${s}</option>`).join('')}</select></div>
+      <div class="small">Cliente: ${esc(t.client)} · aberto em ${new Date(t.created_at).toLocaleDateString('pt-BR')}</div>
+      <p><b>Problema relatado:</b> ${esc(t.issue)}</p>
+      ${(t.photos || []).length ? `<div class="thumbs">${t.photos.map(x => urls[x] ? `<a href="${esc(urls[x])}" target="_blank" rel="noopener"><img src="${esc(urls[x])}" alt="Foto do aparelho antes de abrir"></a>` : '').join('')}</div>` : '<div class="small">Sem fotos.</div>'}
+      <label>O que foi feito</label><textarea data-dn placeholder="Descreva o serviço realizado…">${esc(t.done || '')}</textarea>
+      <div class="tkfoot"><div><label>Valor cobrado (R$)</label><input data-vl type="number" min="0" step="0.01" value="${esc(t.value ?? 0)}"></div>
+      <button data-sv>Salvar alterações</button><button class="ghost" data-del>Excluir</button><span class="ok" data-ok></span></div></div>`).join('') : '<div class="empty">Nenhum ticket ainda. Abra o primeiro no formulário acima.</div>';
+    l.querySelectorAll('.tk').forEach(c => {
+      const id = c.dataset.id, t = tickets.find(x => x.id === id);
+      c.querySelector('[data-st]').onchange = async e => { await sb.from('tickets').update({ status: e.target.value }).eq('id', id); load(); };
+      c.querySelector('[data-sv]').onclick = async () => {
+        const r = await sb.from('tickets').update({ done: c.querySelector('[data-dn]').value.trim(), value: c.querySelector('[data-vl]').value || 0 }).eq('id', id);
+        c.querySelector('[data-ok]').textContent = r.error ? 'Erro ao salvar' : 'Salvo ✓';
+        if (!r.error) load();
+      };
+      c.querySelector('[data-del]').onclick = async () => {
+        if (!confirm('Excluir o ticket #' + t.number + ' e as fotos dele? Isso não pode ser desfeito.')) return;
+        if ((t.photos || []).length) await sb.storage.from('ticket-photos').remove(t.photos);
+        await sb.from('tickets').delete().eq('id', id); load();
+      };
+    });
   }
 }
 start();
