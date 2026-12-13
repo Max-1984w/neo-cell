@@ -78,9 +78,8 @@ th{font-size:.75rem;color:var(--mute);font-weight:600}
 <div class="wrap" id="app"></div>
 <script>
 /* ===== CONFIGURAÇÃO: preencha com os dados do seu projeto Supabase ===== */
-const SUPABASE_URL = 'https://SEU-PROJETO.supabase.co';   // Project Settings > API > Project URL
-const SUPABASE_ANON_KEY = 'SUA_ANON_KEY';                  // Project Settings > API > anon public
-const OWNER_EMAIL = 'seu_email@gmail.com';                 // o mesmo Gmail do arquivo .sql
+const SUPABASE_URL = 'https://lfwefxcrhhghglvqkavy.supabase.co';   // Project Settings > API > Project URL
+const SUPABASE_ANON_KEY = 'sb_publishable_gAC2u8erzTKh-50t_u66BA_WiYd1-fv';                  // Project Settings > API > anon public
 /* ====================================================================== */
 
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -104,7 +103,6 @@ function loginScreen() {
   <button class="full" id="go">Continuar</button><div class="err" id="err" role="alert"></div>`);
   const go = async () => {
     const email = $('#e').value.trim().toLowerCase();
-    if (email !== OWNER_EMAIL.toLowerCase()) return $('#err').textContent = 'Gmail ou senha incorretos.';
     const { error } = await sb.auth.signInWithPassword({ email, password: $('#p').value });
     if (error) return $('#err').textContent = 'Gmail ou senha incorretos.';
     afterLogin();
@@ -114,7 +112,7 @@ function loginScreen() {
 
 async function afterLogin() {
   const { data: { user } } = await sb.auth.getUser();
-  if (!user || (user.email || '').toLowerCase() !== OWNER_EMAIL.toLowerCase()) { await sb.auth.signOut(); return loginScreen(); }
+  if (!user) return loginScreen();
   const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
   if (aal.currentLevel === 'aal2') return panel(user);
   const { data: f } = await sb.auth.mfa.listFactors();
